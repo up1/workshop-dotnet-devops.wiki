@@ -17,7 +17,13 @@ $dotnet tool install --global dotnet-sonarscanner
 ```
 
 
-## 3. Scan Web project
+## 3. Scan .NET solution
+* web
+* api
 ```
 $dotnet sonarscanner begin /k:"demo" /d:sonar.host.url="http://159.223.93.73:9000"  /d:sonar.token="sqa_c8209f671a2098c316ce9f093ebabbdf2db9099d"
+
+$dotnet build
+
+$dotnet sonarscanner end /d:sonar.token="sqa_c8209f671a2098c316ce9f093ebabbdf2db9099d"
 ```
