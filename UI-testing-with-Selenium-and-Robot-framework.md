@@ -53,6 +53,18 @@ Open Browser
 
 
 ## 3. Run test with Docker compose
+
+Create `Dockerfile` in folder `web-ui-test/`
+```
+FROM python:3.13
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+```
+
+
+Update file `docker-compose.yml`
 ```
 services:
 
@@ -68,4 +80,9 @@ services:
     environment:
       - SELENIUM_URL=http://selenium-hub:4444/wd/hub
     command: robot --outputdir /app/results /app/*.robot
+```
+
+Run test
+```
+$docker compose up web-ui-test
 ```
