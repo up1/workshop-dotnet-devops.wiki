@@ -10,6 +10,18 @@ $docker-compose up -d
 ```
 
 ## 2. Generate SBOM file from .NET project
+* [sbom-tool](https://github.com/microsoft/sbom-tool)
+* [cyclonedx-dotnet](https://github.com/CycloneDX/cyclonedx-dotnet)
+
+```
+$dotnet tool install --global CycloneDX
+$dotnet CycloneDX --version
+```
+
+Generate SBOM for solution
+```
+$dotnet CycloneDX DemoSolution.sln -o ./sbom
+```
 
 
 
