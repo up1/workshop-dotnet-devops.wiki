@@ -54,13 +54,19 @@ Open Browser
 
 ## 3. Run test with Docker compose
 
-Create `Dockerfile` in folder `web-ui-test/`
+Create file `Dockerfile` in folder `web-ui-test/`
 ```
 FROM python:3.13
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
+```
+
+Create file `requirements.txt`
+```
+robotframework
+robotframework-seleniumlibrary
 ```
 
 
