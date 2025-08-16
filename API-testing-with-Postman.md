@@ -13,7 +13,7 @@ CMD ["run", "api.postman_collection.json", "-r", "cli,junit"]
 
 ## 2. Edit file `docker-compose.yml`
 ```
-
+services:
 
   api-test:
     build:
