@@ -90,5 +90,5 @@ services:
 
 Run test
 ```
-$docker compose up web-ui-test
+$docker compose up web-ui-test --build
 ```
