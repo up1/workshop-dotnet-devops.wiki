@@ -11,7 +11,13 @@ $ulimit -u 8192
 $docker container run -d -p 9000:9000 sonarqube:community
 ```
 
-## 1. Scan API
+## 2. Install SonarScanner for .NET
+```
+$dotnet tool install --global dotnet-sonarscanner
+```
 
 
-## 2. Scan Web
+## 3. Scan Web project
+```
+$dotnet sonarscanner begin /k:"demo" /d:sonar.host.url="http://159.223.93.73:9000"  /d:sonar.token="sqa_c8209f671a2098c316ce9f093ebabbdf2db9099d"
+```
