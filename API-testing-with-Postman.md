@@ -8,7 +8,7 @@ File `Dockerfile`
 FROM postman/newman:alpine
 COPY *.json /etc/newman
 WORKDIR /etc/newman
-CMD ["run", "api.postman_collection.json", "-r", "cli,junit"]
+CMD ["run", "api.postman_collection.json", "-r", "cli,junit", "--reporter-junit-export", "reports/results-dotnet.xml"]
 ```
 
 ## 2. Edit file `docker-compose.yml`
@@ -19,6 +19,8 @@ services:
     build:
       context: ./api-test
       dockerfile: Dockerfile
+    volumes:
+      - ./api-test:/etc/newman
 ```
 
 ## 3. Run test
