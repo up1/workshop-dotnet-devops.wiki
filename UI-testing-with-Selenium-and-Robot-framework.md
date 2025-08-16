@@ -5,10 +5,67 @@
 
 
 ## 1. Create Selenium Grid with Docker compose
+```
+services:
+
+  selenium-hub:
+    image: selenium/hub:4.21.0
+    ports:
+      - "4442:4442"
+      - "4443:4443"
+      - "4444:4444"
+  chrome:
+    image: selenium/node-chrome
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_EVENT_BUS_PUBLISH_PORT=4442
+      - SE_EVENT_BUS_SUBSCRIBE_PORT=4443
+```
+
+Run
+```
+$docker compose up -d selenium-hub
+$docker compose up -d chrome
+```
+
+Access to selenium grid ui
+* http://localhost:4444/ui/
 
 
 
 ## 2. Create test case with Robot framework
 
+File `demo_success.robot`
+```
+*** Settings ***
+Library    SeleniumLibrary
+Test Teardown    Close All Browsers
+
+*** Variables ***
+${URL}    http://www.google.com
+${SELENIUM_URL}    http://selenium-hub:4444/wd/hub
+
+*** Test Cases ***
+Open Browser
+    Open Browser    ${URL}    chrome   remote_url=${SELENIUM_URL}
+    Maximize Browser Window
+```
+
 
 ## 3. Run test with Docker compose
+```
+services:
+
+  web-ui-test:
+    build:
+      context: ./web-ui-test
+      dockerfile: Dockerfile
+    volumes:
+      - ./web-ui-test/reports/:/app/results
+    depends_on:
+      - selenium-hub
+      - chrome
+    environment:
+      - SELENIUM_URL=http://selenium-hub:4444/wd/hub
+    command: robot --outputdir /app/results /app/*.robot
+```
