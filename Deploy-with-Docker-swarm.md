@@ -2,6 +2,36 @@
 * https://docs.docker.com/engine/swarm/
 
 ## 1. Push images to Container registry
+
+File `docker-compose.yml`
+```
+services:
+  api:
+    image: somkiat/api:1.0
+    build:
+      context: .
+      dockerfile: ./api/Dockerfile
+    ports:
+      - "5000:8080"
+
+  web:
+    image: somkiat/web:1.0
+    build:
+      context: .
+      dockerfile: ./web/Dockerfile
+    ports:
+      - "5001:8080"
+
+  nginx:
+    image: somkiat/nginx:1.0
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "8000:80"
+```
+
+Build and push
 ```
 $docker compose build
 $docker compose push
