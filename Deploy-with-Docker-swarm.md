@@ -34,7 +34,7 @@ services:
 
 Run
 ```
-$docker stack deploy --compose-file docker-compose-deploy.yaml stackdemo
+$docker stack deploy --compose-file docker-compose-deploy.yml stackdemo
 $docker stack services stackdemo
 ```
 
