@@ -6,7 +6,7 @@
 * Required RAM 8+GB
 ```
 $curl -LO https://dependencytrack.org/docker-compose.yml
-$docker-compose up -d
+$docker compose up -d
 ```
 
 Login to server
